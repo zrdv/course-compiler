@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-compiler"
+version = "0.1.0"
+description = "Compile video courses or books into self-contained AI tutor projects."
+requires-python = ">=3.12"
+dependencies = [
+    "faster-whisper==1.2.1",
+    "pypdf>=5.0,<7",
+]
+
+[project.scripts]
+course = "course_compiler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
